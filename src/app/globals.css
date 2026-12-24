@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --color-obsidian: #060608;
+  --color-obsidian-soft: #0e0e12;
+  --color-champagne: #d4af37;
+  --color-champagne-light: #f3e3b3;
+  --color-ivory: #f5f3ef;
+}
+
+:root {
+  --background: #060608;
+  --foreground: #f5f3ef;
+}
+
+html {
+  background-color: #060608;
+  color: #f5f3ef;
+}
+
+body {
+  background-color: #060608;
+  color: #f5f3ef;
+  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.font-serif-luxury {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #f5e6c4 0%, #d4af37 50%, #a88435 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-border-gradient {
+  border-image: linear-gradient(135deg, rgba(212, 175, 55, 0.5), rgba(212, 175, 55, 0.1)) 1;
+}
+
+/* Subtle luxury studio film grain overlay */
+.film-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060608;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.55);
+}
