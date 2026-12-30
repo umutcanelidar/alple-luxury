@@ -165,7 +165,7 @@ function LuxuryProductCard({
                 ))}
               </div>
               <span className="text-[10px] tracking-[0.12em] uppercase text-[#a8a29e]">
-                Renk Paketleri · 3D
+                Renk Paketleri · Stüdyo
               </span>
             </div>
           )}
@@ -245,11 +245,13 @@ function ProductModal({
         const isBracelet =
           product.id.includes("tennis") ||
           product.title.toLowerCase().includes("bileklik");
+        const isEmerald =
+          product.id.includes("emerald") ||
+          product.title.toLowerCase().includes("emerald");
         dispatchStudioPreset({
           studio: "pirlanta",
-          piece: isBracelet ? "bracelet" : "ring",
-          jewelryMode: "inspect",
-          exploded: true,
+          piece: isBracelet ? "bracelet" : isEmerald ? "emerald" : "ring",
+          jewelryMode: "macro",
         });
       }
     }, 120);
@@ -411,8 +413,8 @@ function ProductModal({
                       <Box className="w-3.5 h-3.5" />
                       <span>
                         {isFurniture
-                          ? "3D Ev Ortamında Gör"
-                          : "3D Parçaları İncele & Elde Gör"}
+                          ? "Ev Ortamında & Renk Paketleriyle Gör"
+                          : "Makro Anatomi & Elde Gör"}
                       </span>
                     </button>
                   )}

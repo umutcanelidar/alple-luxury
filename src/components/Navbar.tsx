@@ -8,7 +8,7 @@ const NAV_LINKS = [
   { label: "Pırlanta", href: "#pirlanta" },
   { label: "Apple Mac", href: "#apple-mac" },
   { label: "Mobilya", href: "#mobilya" },
-  { label: "3D Stüdyo", href: "#studyo-3d" },
+  { label: "Atölye", href: "#studyo-3d" },
   { label: "Koleksiyon", href: "#koleksiyon" },
   { label: "Concierge", href: "#concierge" },
 ];

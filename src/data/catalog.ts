@@ -174,7 +174,7 @@ const CORE_PRODUCTS: LuxuryProduct[] = [
     ],
     description:
       "Bileği ipek gibi saran esnek eklem yapısı ve kesintisiz ışık çizgisiyle klasik su yolu formunun en rafine yorumu.",
-    image: "/images/diamond-editorial.jpg",
+    image: "/images/studio/bracelet-studio.jpg",
     imageStyle: "editorial",
     featured: true,
   },
@@ -194,7 +194,7 @@ const CORE_PRODUCTS: LuxuryProduct[] = [
     ],
     description:
       "Basamaklı kesimiyle derin bir ayna efekti sunan Emerald form, IF saflık derecesiyle yalnızca seçkin koleksiyonlar için tedarik edilmektedir.",
-    image: "/images/diamond-editorial.jpg",
+    image: "/images/studio/emerald-ring-studio.jpg",
     imageStyle: "editorial",
     featured: true,
   },
