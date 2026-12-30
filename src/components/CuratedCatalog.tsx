@@ -5,10 +5,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
+  Box,
   Check,
   Compass,
   LayoutGrid,
   MessageCircle,
+  Palette,
   Search,
   ShieldCheck,
   Sparkles,
@@ -22,6 +24,11 @@ import {
   FurnitureSubCategoryId,
   LuxuryProduct,
 } from "@/data/catalog";
+import {
+  FURNITURE_FABRIC_PACKS,
+  FURNITURE_SURFACE_PACKS,
+  dispatchStudioPreset,
+} from "@/data/finishPacks";
 
 type FilterValue = "all" | CategoryId;
 type SubFilterValue = "all" | FurnitureSubCategoryId;
@@ -144,6 +151,24 @@ function LuxuryProductCard({
           <p className="text-xs text-[#a8a29e] leading-relaxed">
             {product.subtitle}
           </p>
+          {product.category === "mobilya" && (
+            <div className="pt-1 flex items-center gap-2">
+              <div className="flex items-center -space-x-1">
+                {FURNITURE_SURFACE_PACKS.slice(0, 5).map((s) => (
+                  <span
+                    key={s.id}
+                    className="w-3.5 h-3.5 rounded-full border border-[#0b0b0f] ring-1 ring-white/15"
+                    style={{
+                      background: `linear-gradient(135deg, ${s.hex} 55%, ${s.accent} 100%)`,
+                    }}
+                  />
+                ))}
+              </div>
+              <span className="text-[10px] tracking-[0.12em] uppercase text-[#a8a29e]">
+                Renk Paketleri · 3D
+              </span>
+            </div>
+          )}
         </div>
 
         {/* Footer Actions — No prices, VIP Concierge */}
@@ -180,7 +205,55 @@ function ProductModal({
   onClose: () => void;
 }) {
   const { siteConfig, getWhatsAppUrl } = useCatalog();
+  const [modalSurfaceId, setModalSurfaceId] = useState(
+    FURNITURE_SURFACE_PACKS[1].id
+  );
+  const [modalFabricId, setModalFabricId] = useState(
+    FURNITURE_FABRIC_PACKS[0].id
+  );
   const isStudio = product?.imageStyle === "studio";
+  const isFurniture = product?.category === "mobilya";
+  const isDiamond = product?.category === "pirlanta";
+
+  const surfacePack =
+    FURNITURE_SURFACE_PACKS.find((s) => s.id === modalSurfaceId) ||
+    FURNITURE_SURFACE_PACKS[0];
+  const fabricPack =
+    FURNITURE_FABRIC_PACKS.find((f) => f.id === modalFabricId) ||
+    FURNITURE_FABRIC_PACKS[0];
+
+  const resolvedRoomModel: "dining" | "console" | "lounge" =
+    product?.subCategory === "konsol-tv"
+      ? "console"
+      : product?.subCategory === "sehpa-zigon" ||
+        product?.subCategory === "sedir-ozel"
+      ? "lounge"
+      : "dining";
+
+  const handleOpenIn3D = () => {
+    if (!product) return;
+    onClose();
+    setTimeout(() => {
+      if (isFurniture) {
+        dispatchStudioPreset({
+          studio: "mobilya",
+          model: resolvedRoomModel,
+          surfaceId: modalSurfaceId,
+          fabricId: modalFabricId,
+        });
+      } else if (isDiamond) {
+        const isBracelet =
+          product.id.includes("tennis") ||
+          product.title.toLowerCase().includes("bileklik");
+        dispatchStudioPreset({
+          studio: "pirlanta",
+          piece: isBracelet ? "bracelet" : "ring",
+          jewelryMode: "inspect",
+          exploded: true,
+        });
+      }
+    }, 120);
+  };
 
   return (
     <AnimatePresence>
@@ -268,9 +341,60 @@ function ProductModal({
                       ))}
                     </ul>
                   </div>
+
+                  {/* Interactive Furniture Finish / Color Change Packs */}
+                  {isFurniture && (
+                    <div className="pt-3 border-t border-white/10 space-y-3">
+                      <div className="flex items-center justify-between text-[11px] tracking-[0.16em] uppercase text-[#d4af37]">
+                        <span className="inline-flex items-center gap-1.5">
+                          <Palette className="w-3.5 h-3.5" />
+                          <span>Renk Değişim Paketleri</span>
+                        </span>
+                        <span className="text-[#f5f3ef] normal-case tracking-normal text-[11px]">
+                          {surfacePack.shortName} · {fabricPack.shortName}
+                        </span>
+                      </div>
+
+                      <div className="space-y-2">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {FURNITURE_SURFACE_PACKS.map((s) => (
+                            <button
+                              key={s.id}
+                              type="button"
+                              onClick={() => setModalSurfaceId(s.id)}
+                              title={s.name}
+                              className={`w-6 h-6 rounded-full border transition-transform cursor-pointer ${
+                                modalSurfaceId === s.id
+                                  ? "scale-110 border-[#f5f3ef] ring-2 ring-[#d4af37]"
+                                  : "border-white/25 hover:scale-105"
+                              }`}
+                              style={{
+                                background: `linear-gradient(135deg, ${s.hex} 55%, ${s.accent} 100%)`,
+                              }}
+                            />
+                          ))}
+                          <span className="w-px h-4 bg-white/15 mx-1" />
+                          {FURNITURE_FABRIC_PACKS.map((f) => (
+                            <button
+                              key={f.id}
+                              type="button"
+                              onClick={() => setModalFabricId(f.id)}
+                              title={f.name}
+                              className={`w-5 h-5 rounded-full border transition-transform cursor-pointer ${
+                                modalFabricId === f.id
+                                  ? "scale-110 border-[#f5f3ef] ring-2 ring-[#d4af37]"
+                                  : "border-white/25 hover:scale-105"
+                              }`}
+                              style={{ backgroundColor: f.hex }}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
-                <div className="pt-4 border-t border-white/10 space-y-3">
+                <div className="pt-4 border-t border-white/10 space-y-2.5">
                   <div className="flex items-center gap-2 text-[11px] text-[#a8a29e]">
                     <ShieldCheck className="w-4 h-4 text-[#d4af37]" />
                     <span>
@@ -278,9 +402,26 @@ function ProductModal({
                     </span>
                   </div>
 
+                  {(isFurniture || isDiamond) && (
+                    <button
+                      type="button"
+                      onClick={handleOpenIn3D}
+                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-[#d4af37]/45 bg-[#d4af37]/10 hover:bg-[#d4af37]/25 text-[#f3e3b3] text-xs tracking-[0.14em] uppercase font-medium transition-colors cursor-pointer"
+                    >
+                      <Box className="w-3.5 h-3.5" />
+                      <span>
+                        {isFurniture
+                          ? "3D Ev Ortamında Gör"
+                          : "3D Parçaları İncele & Elde Gör"}
+                      </span>
+                    </button>
+                  )}
+
                   <a
                     href={getWhatsAppUrl(
-                      `Merhaba ${siteConfig.brandName} VIP Concierge, "${product.title}" (${product.subtitle}) ürünü için güncel fiyat, ölçü ve teslimat bilgisi rica ediyorum.`
+                      isFurniture
+                        ? `Merhaba ${siteConfig.brandName} VIP Concierge, "${product.title}" (${product.subtitle}) ürünü için seçtiğim renk paketi: ${surfacePack.name} + ${fabricPack.name}. Güncel fiyat, ölçü ve teslimat bilgisi rica ediyorum.`
+                        : `Merhaba ${siteConfig.brandName} VIP Concierge, "${product.title}" (${product.subtitle}) ürünü için güncel fiyat, sertifika ve teslimat bilgisi rica ediyorum.`
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
